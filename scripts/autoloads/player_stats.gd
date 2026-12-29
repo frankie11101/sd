@@ -55,6 +55,10 @@ func get_effective_max_mp() -> int:
 func get_melee_damage() -> int:
 	var total_str := strength + int(Inventory.get_total_stat(&"str_bonus"))
 	var weapon_dmg := int(Inventory.get_total_stat(&"damage_bonus"))
+	# Only the right hand attacks, so a weapon in the left hand adds no damage.
+	var left := Inventory.get_equipped(ItemData.EquipSlot.OFFHAND)
+	if left:
+		weapon_dmg -= left.damage_bonus
 	return maxi(1, 5 + weapon_dmg + int(total_str * 0.6))
 
 

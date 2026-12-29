@@ -82,6 +82,7 @@ func save_to_slot(slot: int, location := "") -> bool:
 		"location": location,
 		"scene": get_tree().current_scene.scene_file_path,
 		"inventory": _serialize_inventory(),
+		"equipped": _serialize_equipped(),
 		"flags": flags,
 		"hp": PlayerStats.hp,
 	}
@@ -121,6 +122,7 @@ func load_slot(slot: int) -> void:
 	flags = data.get("flags", {})
 	playtime = float(data.get("playtime", 0.0))
 	_restore_inventory(data.get("inventory", []))
+	_restore_equipped(data.get("equipped", {}))
 	
 	PlayerStats.set_hp(int(data.get("hp", PlayerStats.max_hp)))
 
@@ -165,3 +167,19 @@ func _restore_inventory(entries: Array) -> void:
 			if item:
 				Inventory.add_item(item, int(e.get("quantity", 1)))
 	Inventory.changed.emit()
+
+
+func _serialize_equipped() -> Dictionary:
+	var out := {}
+	for slot_key in Inventory.equipped:
+		var item: ItemData = Inventory.equipped[slot_key]
+		if item and item.resource_path != "":
+			out[str(slot_key)] = item.resource_path
+	return out
+
+
+func _restore_equipped(entries: Dictionary) -> void:
+	for slot_key in Inventory.equipped:
+		var p := str(entries.get(str(slot_key), ""))
+		Inventory.equipped[slot_key] = load(p) as ItemData if ResourceLoader.exists(p) else null
+	Inventory.equipment_changed.emit()

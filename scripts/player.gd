@@ -30,6 +30,7 @@ signal target_changed(target: Node3D)
 @export var melee_hitbox: Area3D
 @export var spell_projectile_scene: PackedScene
 @export var weapon_mount: Node3D
+@export var left_weapon_mount: Node3D
 
 @export_group("Camera Wobble")
 @export var wobble_enabled := true
@@ -240,6 +241,10 @@ func _handle_combat_actions(input_dir: Vector2) -> void:
 
 	if Input.is_action_just_pressed("attack") and _attack_cd <= 0.0:
 		_start_attack()
+		return
+
+	if Input.is_action_just_pressed("use_item"):
+		Inventory.use_quick_item()
 		return
 
 	if Input.is_action_just_pressed("cast_spell") and _spell_cd <= 0.0:
@@ -732,12 +737,18 @@ func _sync_equipped_visuals() -> void:
 			old_node.queue_free()
 	_equipped_nodes.clear()
 
-	var mount := weapon_mount if weapon_mount else _visual
 	for slot_key in Inventory.equipped:
 		var item: ItemData = Inventory.equipped[slot_key]
-		if item == null:
+		if item == null or slot_key == ItemData.EquipSlot.QUICK:
 			continue
-		var packed := item.equip_scene if item.equip_scene else item.scene
+		var mount: Node3D = _visual
+		var packed: PackedScene = item.equip_scene
+		if Inventory.is_hand_slot(slot_key):
+			var hand := left_weapon_mount if slot_key == ItemData.EquipSlot.OFFHAND else weapon_mount
+			if hand:
+				mount = hand
+			if packed == null:
+				packed = item.scene
 		if packed:
 			var inst := packed.instantiate()
 			inst.add_to_group(equipment_collision_group)

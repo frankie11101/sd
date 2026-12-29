@@ -11,10 +11,11 @@ var gold := 0
 var equipped: Dictionary = {
 	ItemData.EquipSlot.WEAPON: null,
 	ItemData.EquipSlot.OFFHAND: null,
-	ItemData.EquipSlot.ARMOR: null,
-	ItemData.EquipSlot.RING_1: null,
-	ItemData.EquipSlot.RING_2: null,
-	ItemData.EquipSlot.AMULET: null,
+	ItemData.EquipSlot.HEAD: null,
+	ItemData.EquipSlot.CHEST: null,
+	ItemData.EquipSlot.LEGS: null,
+	ItemData.EquipSlot.FEET: null,
+	ItemData.EquipSlot.QUICK: null,
 }
 
 
@@ -77,11 +78,11 @@ func remove_item(item: ItemData, quantity := 1) -> bool:
 		if s.quantity <= 0:
 			slots.remove_at(i)
 
-	if not has_item(item):
-		for slot_key in equipped:
-			if equipped[slot_key] == item:
-				equipped[slot_key] = null
-				equipment_changed.emit()
+	# Never keep more copies equipped than you still own.
+	for slot_key in equipped:
+		if equipped[slot_key] == item and _times_equipped(item) > count_of(item):
+			equipped[slot_key] = null
+			equipment_changed.emit()
 
 	changed.emit()
 	return true
@@ -114,11 +115,71 @@ func use_item(item: ItemData) -> bool:
 func toggle_equip(item: ItemData) -> void:
 	if item == null or item.equip_slot == ItemData.EquipSlot.NONE:
 		return
-	if equipped.get(item.equip_slot) == item:
-		equipped[item.equip_slot] = null
+	if is_equipped(item):
+		for slot_key in equipped:
+			if equipped[slot_key] == item:
+				equipped[slot_key] = null
+		equipment_changed.emit()
 	else:
-		equipped[item.equip_slot] = item
+		equip(item, item.equip_slot)
+
+
+func is_hand_slot(slot: int) -> bool:
+	return slot == ItemData.EquipSlot.WEAPON or slot == ItemData.EquipSlot.OFFHAND
+
+
+## Can this item go in this slot? Anything held in one hand can go in either.
+func fits_slot(item: ItemData, slot: int) -> bool:
+	if item == null:
+		return false
+	if slot == ItemData.EquipSlot.QUICK:
+		return item.item_type == ItemData.ItemType.CONSUMABLE \
+				and (item.heal_amount > 0 or item.mana_amount > 0)
+	if is_hand_slot(slot):
+		return is_hand_slot(item.equip_slot)
+	return item.equip_slot == slot
+
+
+## Every different item you own that fits the slot.
+func items_for_slot(slot: int) -> Array[ItemData]:
+	var out: Array[ItemData] = []
+	for s in slots:
+		if fits_slot(s.item, slot) and s.item not in out:
+			out.append(s.item)
+	return out
+
+
+func equip(item: ItemData, slot: int) -> void:
+	if not fits_slot(item, slot) or not has_item(item):
+		return
+	put_in_slot(item, slot)
 	equipment_changed.emit()
+
+
+func unequip(slot: int) -> void:
+	if equipped.get(slot) == null:
+		return
+	equipped[slot] = null
+	equipment_changed.emit()
+
+
+## Changes the slot without emitting signals (the inventory screen uses it to preview stats).
+func put_in_slot(item: ItemData, slot: int) -> void:
+	equipped[slot] = item
+	# With only one copy, moving it to a slot takes it out of the other one.
+	if item and _times_equipped(item) > count_of(item):
+		for slot_key in equipped:
+			if slot_key != slot and equipped[slot_key] == item:
+				equipped[slot_key] = null
+				break
+
+
+func use_quick_item() -> bool:
+	return use_item(get_equipped(ItemData.EquipSlot.QUICK))
+
+
+func _times_equipped(item: ItemData) -> int:
+	return equipped.values().count(item)
 
 
 func get_equipped(slot: ItemData.EquipSlot) -> ItemData:
@@ -126,9 +187,7 @@ func get_equipped(slot: ItemData.EquipSlot) -> ItemData:
 
 
 func is_equipped(item: ItemData) -> bool:
-	if item == null or item.equip_slot == ItemData.EquipSlot.NONE:
-		return false
-	return equipped.get(item.equip_slot) == item
+	return item != null and item in equipped.values()
 
 
 func get_total_stat(property_name: StringName) -> float:

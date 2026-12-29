@@ -88,19 +88,13 @@ func _update_equipment() -> void:
 			weapon_label.text = "WPN: Bare Hands"
 			weapon_label.add_theme_color_override("font_color", Color(0.85, 0.85, 0.85))
 
-	# Show the first equipped non-weapon item without hardcoding other EquipSlot names.
-	var gear: ItemData = null
-	for slot in Inventory.equipped:
-		if slot != ItemData.EquipSlot.WEAPON and Inventory.equipped[slot] != null:
-			gear = Inventory.equipped[slot] as ItemData
-			break
-
 	if gear_label:
-		if gear:
-			gear_label.text = "GEAR: %s" % gear.display_name
-			gear_label.add_theme_color_override("font_color", gear.get_rarity_color())
+		var quick := Inventory.get_equipped(ItemData.EquipSlot.QUICK)
+		if quick:
+			gear_label.text = "ITEM: %s x%d" % [quick.display_name, Inventory.count_of(quick)]
+			gear_label.add_theme_color_override("font_color", quick.get_rarity_color())
 		else:
-			gear_label.text = "GEAR: None"
+			gear_label.text = "ITEM: None"
 			gear_label.add_theme_color_override("font_color", Color(0.65, 0.72, 0.85))
 
 

@@ -3,12 +3,15 @@ extends Resource
 
 enum Rarity { COMMON, MAGIC, RARE, UNIQUE }
 enum ItemType { CONSUMABLE, WEAPON, SHIELD, ARMOR, ACCESSORY, SPELL_TOME, KEY_ITEM, GOLD }
-enum EquipSlot { NONE, WEAPON, OFFHAND, ARMOR, RING_1, RING_2, AMULET }
+## WEAPON = right hand, OFFHAND = left hand. The order matters: .tres files store the number.
+enum EquipSlot { NONE, WEAPON, OFFHAND, CHEST, HEAD, LEGS, FEET, QUICK }
 
 @export var id: StringName
 @export var display_name := ""
 @export_multiline var description := ""
 @export var scene: PackedScene
+## Picture shown in the inventory. Empty = the name is shown instead.
+@export var icon: Texture2D
 @export var max_stack := 1
 
 @export_group("RPG & Rarity")

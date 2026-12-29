@@ -1,0 +1,186 @@
+[gd_scene format=3 uid="uid://dv6m1xhuhxkox"]
+
+[ext_resource type="Script" uid="uid://8bxsh32gklqd" path="res://scripts/ui/inventory_screen.gd" id="1_smmth"]
+[ext_resource type="PackedScene" path="res://tscns/inventory_slot.tscn" id="2_6drt4"]
+[ext_resource type="Theme" uid="uid://dd2tdpx3ja7j3" path="res://tscns/inventory_theme.tres" id="3_01jol"]
+
+[node name="InventoryScreen" type="CanvasLayer" unique_id=1134847173 node_paths=PackedStringArray("root", "title_label", "hint_label", "equipment_page", "list_page", "list_scroll", "item_grid", "preview", "item_name_label", "item_description_label", "item_stats_label", "player_stats_label")]
+process_mode = 3
+layer = 105
+script = ExtResource("1_smmth")
+root = NodePath("Root")
+title_label = NodePath("Root/Margin/Layout/Title")
+hint_label = NodePath("Root/Margin/Layout/Hint")
+equipment_page = NodePath("Root/Margin/Layout/Columns/SlotsPanel/EquipmentPage")
+list_page = NodePath("Root/Margin/Layout/Columns/SlotsPanel/ListPage")
+list_scroll = NodePath("Root/Margin/Layout/Columns/SlotsPanel/ListPage/Scroll")
+item_grid = NodePath("Root/Margin/Layout/Columns/SlotsPanel/ListPage/Scroll/ItemGrid")
+cell_scene = ExtResource("2_6drt4")
+preview = NodePath("Root/Margin/Layout/Columns/DetailsPanel/Details/Preview")
+item_name_label = NodePath("Root/Margin/Layout/Columns/DetailsPanel/Details/ItemName")
+item_description_label = NodePath("Root/Margin/Layout/Columns/DetailsPanel/Details/ItemDescription")
+item_stats_label = NodePath("Root/Margin/Layout/Columns/DetailsPanel/Details/ItemStats")
+player_stats_label = NodePath("Root/Margin/Layout/Columns/StatsPanel/PlayerStats")
+
+[node name="Root" type="Control" parent="." unique_id=471108701]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_01jol")
+
+[node name="Dim" type="ColorRect" parent="Root" unique_id=44230555]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.75)
+
+[node name="Margin" type="MarginContainer" parent="Root" unique_id=1509035224]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 36
+theme_override_constants/margin_top = 36
+theme_override_constants/margin_right = 36
+theme_override_constants/margin_bottom = 36
+
+[node name="Layout" type="VBoxContainer" parent="Root/Margin" unique_id=1893462677]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="Root/Margin/Layout" unique_id=1099382992]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Equipment"
+
+[node name="Columns" type="HBoxContainer" parent="Root/Margin/Layout" unique_id=2070585678]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 14
+
+[node name="SlotsPanel" type="PanelContainer" parent="Root/Margin/Layout/Columns" unique_id=2014398938]
+custom_minimum_size = Vector2(478, 0)
+layout_mode = 2
+
+[node name="EquipmentPage" type="VBoxContainer" parent="Root/Margin/Layout/Columns/SlotsPanel" unique_id=580888281]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HandsTitle" type="Label" parent="Root/Margin/Layout/Columns/SlotsPanel/EquipmentPage" unique_id=141883996]
+layout_mode = 2
+text = "Hands"
+
+[node name="HandsRow" type="HBoxContainer" parent="Root/Margin/Layout/Columns/SlotsPanel/EquipmentPage" unique_id=1344705149]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="LeftHand" parent="Root/Margin/Layout/Columns/SlotsPanel/EquipmentPage/HandsRow" unique_id=1927571030 instance=ExtResource("2_6drt4")]
+layout_mode = 2
+slot = 2
+empty_text = "Left Hand"
+
+[node name="RightHand" parent="Root/Margin/Layout/Columns/SlotsPanel/EquipmentPage/HandsRow" unique_id=1117608781 instance=ExtResource("2_6drt4")]
+layout_mode = 2
+slot = 1
+empty_text = "Right Hand"
+
+[node name="ArmorTitle" type="Label" parent="Root/Margin/Layout/Columns/SlotsPanel/EquipmentPage" unique_id=768678719]
+layout_mode = 2
+text = "Armor"
+
+[node name="ArmorRow" type="HBoxContainer" parent="Root/Margin/Layout/Columns/SlotsPanel/EquipmentPage" unique_id=895788391]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Head" parent="Root/Margin/Layout/Columns/SlotsPanel/EquipmentPage/ArmorRow" unique_id=1912406865 instance=ExtResource("2_6drt4")]
+layout_mode = 2
+slot = 4
+empty_text = "Head"
+
+[node name="Chest" parent="Root/Margin/Layout/Columns/SlotsPanel/EquipmentPage/ArmorRow" unique_id=867544424 instance=ExtResource("2_6drt4")]
+layout_mode = 2
+slot = 3
+empty_text = "Chest"
+
+[node name="Legs" parent="Root/Margin/Layout/Columns/SlotsPanel/EquipmentPage/ArmorRow" unique_id=1629207012 instance=ExtResource("2_6drt4")]
+layout_mode = 2
+slot = 5
+empty_text = "Legs"
+
+[node name="Boots" parent="Root/Margin/Layout/Columns/SlotsPanel/EquipmentPage/ArmorRow" unique_id=1751057097 instance=ExtResource("2_6drt4")]
+layout_mode = 2
+slot = 6
+empty_text = "Boots"
+
+[node name="QuickItemTitle" type="Label" parent="Root/Margin/Layout/Columns/SlotsPanel/EquipmentPage" unique_id=891521899]
+layout_mode = 2
+text = "Quick Item"
+
+[node name="QuickItemRow" type="HBoxContainer" parent="Root/Margin/Layout/Columns/SlotsPanel/EquipmentPage" unique_id=862614608]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="QuickItem" parent="Root/Margin/Layout/Columns/SlotsPanel/EquipmentPage/QuickItemRow" unique_id=1801147287 instance=ExtResource("2_6drt4")]
+layout_mode = 2
+slot = 7
+empty_text = "Item"
+
+[node name="ListPage" type="VBoxContainer" parent="Root/Margin/Layout/Columns/SlotsPanel" unique_id=256025974]
+visible = false
+layout_mode = 2
+
+[node name="Scroll" type="ScrollContainer" parent="Root/Margin/Layout/Columns/SlotsPanel/ListPage" unique_id=1981526838]
+layout_mode = 2
+size_flags_vertical = 3
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="ItemGrid" type="GridContainer" parent="Root/Margin/Layout/Columns/SlotsPanel/ListPage/Scroll" unique_id=546253416]
+layout_mode = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 4
+
+[node name="DetailsPanel" type="PanelContainer" parent="Root/Margin/Layout/Columns" unique_id=122099043]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Details" type="VBoxContainer" parent="Root/Margin/Layout/Columns/DetailsPanel" unique_id=925403087]
+layout_mode = 2
+
+[node name="Preview" type="SubViewportContainer" parent="Root/Margin/Layout/Columns/DetailsPanel/Details" unique_id=614708301]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+
+[node name="ItemName" type="Label" parent="Root/Margin/Layout/Columns/DetailsPanel/Details" unique_id=716229346]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Item name"
+autowrap_mode = 3
+
+[node name="ItemDescription" type="Label" parent="Root/Margin/Layout/Columns/DetailsPanel/Details" unique_id=1239306194]
+modulate = Color(1, 1, 1, 0.75)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Description"
+autowrap_mode = 3
+
+[node name="ItemStats" type="Label" parent="Root/Margin/Layout/Columns/DetailsPanel/Details" unique_id=36152215]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+autowrap_mode = 3
+
+[node name="StatsPanel" type="PanelContainer" parent="Root/Margin/Layout/Columns" unique_id=800484692]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+
+[node name="PlayerStats" type="RichTextLabel" parent="Root/Margin/Layout/Columns/StatsPanel" unique_id=1728063430]
+layout_mode = 2
+bbcode_enabled = true
+
+[node name="Hint" type="Label" parent="Root/Margin/Layout" unique_id=836139536]
+layout_mode = 2
+text = "[K] Select     [L] Close"
+horizontal_alignment = 2
