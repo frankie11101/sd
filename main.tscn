@@ -1,0 +1,199 @@
+[gd_scene format=3 uid="uid://13q81yq5nkw8"]
+
+[ext_resource type="PackedScene" uid="uid://q2jo1e83uf3c" path="res://tscns/player.tscn" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://dss32kvsbea6u" path="res://scripts/world/floor_transition.gd" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://ck1kqyvgji225" path="res://assets/3d/closet_ps1.glb" id="3_h2yge"]
+[ext_resource type="Script" uid="uid://1ucfmei1cfm6" path="res://scripts/world/spawn_point.gd" id="4_1bvp3"]
+[ext_resource type="Script" uid="uid://bxnony3lv0lhk" path="res://scripts/zombie.gd" id="5_7mycd"]
+[ext_resource type="PackedScene" uid="uid://bjgvfwaax2x3q" path="res://assets/3d/test-enemy.glb" id="5_lquwl"]
+[ext_resource type="PackedScene" uid="uid://d0scphglcbh2a" path="res://assets/3d/test-model.glb" id="7_272bh"]
+[ext_resource type="Script" uid="uid://7wrxip4v6p08" path="res://scripts/interactable.gd" id="8_4c57u"]
+[ext_resource type="Script" uid="uid://vylrtlvxkmea" path="res://scripts/resources/dialogue_line.gd" id="9_efxa6"]
+[ext_resource type="Resource" uid="uid://b2pqp3xoapxew" path="res://assets/sound/voices.tres" id="10_dg77c"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ig7tw"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_0xm2m"]
+sky_material = SubResource("ProceduralSkyMaterial_ig7tw")
+
+[sub_resource type="Environment" id="Environment_h2yge"]
+background_mode = 2
+sky = SubResource("Sky_0xm2m")
+glow_enabled = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dkxay"]
+size = Vector3(1.5639648, 3.1582031, 1)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dkxay"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tcde0"]
+size = Vector3(1, 1.8475952, 1)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_tcde0"]
+radius = 0.26171875
+height = 1.5849609
+
+[sub_resource type="Resource" id="Resource_272bh"]
+script = ExtResource("9_efxa6")
+speaker_name = "NPC"
+text = "hey what's up"
+voice = ExtResource("10_dg77c")
+metadata/_custom_type_script = "uid://vylrtlvxkmea"
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yyfm3"]
+size = Vector3(2, 2, 2)
+
+[node name="1F" type="Node3D" unique_id=2003020028]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=44556897]
+environment = SubResource("Environment_h2yge")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=956555910]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Player" parent="." unique_id=993638377 instance=ExtResource("1_ig7tw")]
+move_speed = 1.0
+run_speed = 6.0
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1734587984]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 7)
+script = ExtResource("2_0xm2m")
+target_scene = "uid://dbhitupp2e71y"
+target_spawn_id = &"from_1f_trapdoor"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1981322606]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.28198242, 1.0791016, 0)
+shape = SubResource("BoxShape3D_dkxay")
+
+[node name="Sketchfab_Scene" parent="." unique_id=353283833 instance=ExtResource("3_h2yge")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.3104777, 2.2212262, 6.9881716)
+
+[node name="arrivalSpot" type="Marker3D" parent="." unique_id=1535520514]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3, 0, 6)
+script = ExtResource("4_1bvp3")
+spawn_id = &"1f_from_b1"
+
+[node name="Enemy" type="CharacterBody3D" parent="." unique_id=1407537814 node_paths=PackedStringArray("model", "kill_zone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.241, 0, 0)
+script = ExtResource("5_7mycd")
+attack_animation = "Zombie_Scratch"
+model = NodePath("Visual")
+kill_zone = NodePath("dmg")
+anim_idle = "Zombie_Idle"
+anim_walk = "Zombie_Walk"
+anim_run = "Zombie_Run"
+anim_hit = "Hit_Chest"
+anim_death = "Death_C"
+run_speed = 4.0
+
+[node name="Visual" parent="Enemy" unique_id=1146272474 instance=ExtResource("5_lquwl")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Enemy" unique_id=1058370369]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_dkxay")
+debug_color = Color(0.9923914, 0, 0.25903314, 0.41960785)
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="Enemy" unique_id=1491356029]
+
+[node name="dmg" type="Area3D" parent="Enemy" unique_id=385253348]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.7892239)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Enemy/dmg" unique_id=1854864163]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.90908813, 0)
+shape = SubResource("BoxShape3D_tcde0")
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=864216755]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=271428954]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+use_collision = true
+size = Vector3(37, 1, 29)
+
+[node name="npc" type="CharacterBody3D" parent="." unique_id=2059336521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.936201, 0, 0)
+
+[node name="test-model" parent="npc" unique_id=294485200 instance=ExtResource("7_272bh")]
+
+[node name="Skeleton3D" parent="npc/test-model/Character_32" parent_id_path=PackedInt32Array(294485200, 900632402) index="0" unique_id=252507068]
+bones/0/rotation = Quaternion(-0.70710677, 0, 0, 0.70710677)
+bones/1/position = Vector3(0.0051562497, 0.08296875, 0.841875)
+bones/1/rotation = Quaternion(0.756533, -0.08829118, -0.07525962, 0.6435826)
+bones/2/rotation = Quaternion(-0.06469992, -6.9849193e-09, 0, 0.99790484)
+bones/3/rotation = Quaternion(0.015381393, 0.0001221043, 0.00024414435, 0.99988174)
+bones/4/rotation = Quaternion(-0.00073244434, 0.0003356836, 0.00021363053, 0.99999964)
+bones/5/rotation = Quaternion(-0.53624326, -0.31925565, -0.35117817, 0.69799215)
+bones/6/rotation = Quaternion(-0.26117644, 0.670001, -0.56330854, 0.40690184)
+bones/7/rotation = Quaternion(0.28550246, 0.04580858, -0.011017255, 0.95721924)
+bones/8/rotation = Quaternion(0.10614209, 0.007415912, -0.016327217, 0.99418926)
+bones/9/rotation = Quaternion(0.49125254, 0.58424175, -0.3960661, 0.510357)
+bones/10/rotation = Quaternion(0.6231525, 0.01513706, 0.008423042, 0.78190845)
+bones/11/rotation = Quaternion(0.6233056, -0.005981586, 0.0085146045, 0.7819092)
+bones/13/rotation = Quaternion(0.45967296, 0.5512292, -0.43068016, 0.5471396)
+bones/14/rotation = Quaternion(0.6223402, 0.03518822, 0.0017090547, 0.78195363)
+bones/15/rotation = Quaternion(0.623334, 0.002533012, 0.01889076, 0.7817234)
+bones/17/rotation = Quaternion(0.50129515, 0.5320271, -0.43839675, 0.5229327)
+bones/18/rotation = Quaternion(0.62312484, -0.021210298, 0.004699839, 0.7818207)
+bones/19/rotation = Quaternion(0.62334037, 0.0012207421, 0.010132143, 0.78188396)
+bones/21/rotation = Quaternion(0.43531308, 0.54017395, -0.4548753, 0.5583934)
+bones/22/rotation = Quaternion(0.62334305, -0.00051881745, 0.015442429, 0.7817958)
+bones/23/rotation = Quaternion(0.6232869, -0.0071414127, 0.0031434444, 0.7819544)
+bones/25/rotation = Quaternion(0.29456335, 0.93032205, 0.21481888, 0.03982648)
+bones/26/rotation = Quaternion(0.29913893, 0.022522395, 0.0037232037, 0.95393646)
+bones/27/rotation = Quaternion(0.7148929, -0.015289729, 0.0077821817, 0.6990234)
+bones/29/rotation = Quaternion(-0.5584815, 0.25177452, 0.28583276, 0.73689055)
+bones/30/rotation = Quaternion(-0.26834974, -0.6786107, 0.53944606, 0.42008802)
+bones/31/rotation = Quaternion(0.36951545, -0.15701659, 0.06652988, 0.91344297)
+bones/32/rotation = Quaternion(0.11694816, 0.0018006281, 0.035462882, 0.9925031)
+bones/33/rotation = Quaternion(0.4912525, -0.5842417, 0.39606607, 0.51035696)
+bones/34/rotation = Quaternion(0.62315255, -0.0151370615, -0.008423043, 0.7819085)
+bones/35/rotation = Quaternion(0.6233056, 0.005981585, -0.008514602, 0.78190917)
+bones/37/rotation = Quaternion(0.45967302, -0.5512291, 0.43068016, 0.54713964)
+bones/38/rotation = Quaternion(0.6223402, -0.03518822, -0.0017090553, 0.7819537)
+bones/39/rotation = Quaternion(0.62333393, -0.0025330086, -0.018890759, 0.7817235)
+bones/41/rotation = Quaternion(0.5012952, -0.5320272, 0.4383968, 0.5229327)
+bones/42/rotation = Quaternion(0.62312484, 0.021210292, -0.004699835, 0.78182065)
+bones/43/rotation = Quaternion(0.6233405, -0.0012207422, -0.010132142, 0.781884)
+bones/45/rotation = Quaternion(0.4353131, -0.54017395, 0.4548753, 0.55839336)
+bones/46/rotation = Quaternion(0.6233431, 0.00051881373, -0.01544243, 0.78179586)
+bones/47/rotation = Quaternion(0.6232868, 0.007141414, -0.0031434428, 0.78195435)
+bones/49/rotation = Quaternion(-0.29456332, 0.9303221, 0.21481884, -0.039826486)
+bones/50/rotation = Quaternion(0.29913893, -0.022522397, -0.003723216, 0.9539365)
+bones/51/rotation = Quaternion(0.714893, 0.01528971, -0.0077821845, 0.6990235)
+bones/53/rotation = Quaternion(0.261361, -0.0001831092, -0.00027466565, 0.96524113)
+bones/54/rotation = Quaternion(-0.20300722, -1.2107192e-08, 7.217749e-09, 0.97917724)
+bones/55/rotation = Quaternion(-0.04968342, -2.9103827e-11, 6.402842e-10, 0.99876505)
+bones/56/rotation = Quaternion(0.95615613, 0.08478141, -0.09860645, 0.26240125)
+bones/57/rotation = Quaternion(0.2219588, -0.00012207276, -3.0518186e-05, 0.97505605)
+bones/58/rotation = Quaternion(-0.54616624, 3.051758e-05, 0.083835416, 0.8334711)
+bones/59/rotation = Quaternion(0.00012207354, 0.97674096, -0.21442218, 0.0004882942)
+bones/61/rotation = Quaternion(0.953932, -0.09622328, 0.27920926, 0.052887704)
+bones/62/rotation = Quaternion(0.14764795, 0.00012207357, 3.0518397e-05, 0.9890401)
+bones/63/rotation = Quaternion(-0.6309381, 0.03616434, -0.11520708, 0.7663789)
+bones/64/rotation = Quaternion(-0.00012207354, 0.97674096, -0.21442218, -0.0004882942)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="npc" unique_id=1201152335]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.79248047, 0)
+shape = SubResource("CapsuleShape3D_tcde0")
+
+[node name="Area3D" type="Area3D" parent="npc" unique_id=1738149029 node_paths=PackedStringArray("npc_camera_marker")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+script = ExtResource("8_4c57u")
+lines = Array[ExtResource("9_efxa6")]([SubResource("Resource_272bh")])
+npc_camera_marker = NodePath("../Marker3D")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="npc/Area3D" unique_id=2072242754]
+shape = SubResource("BoxShape3D_yyfm3")
+debug_color = Color(0.8496685, 0.7298298, 0, 0.41960785)
+
+[node name="Marker3D" type="Marker3D" parent="npc" unique_id=1527706012]
+transform = Transform3D(0.9951451, 0, 0.098419204, 0, 1, 0, -0.098419204, 0, 0.9951451, 0, 1.0461475, 3.0206754)
+
+[node name="Camera3D" type="Camera3D" parent="npc/Marker3D" unique_id=1243035343]
+
+[editable path="Player"]
+[editable path="Player/Visual"]
+[editable path="Enemy/Visual"]
+[editable path="npc/test-model"]

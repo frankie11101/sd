@@ -1,0 +1,134 @@
+[gd_scene format=3 uid="uid://q2jo1e83uf3c"]
+
+[ext_resource type="Script" uid="uid://cavc0kcv8bk45" path="res://scripts/player.gd" id="1_onrkg"]
+[ext_resource type="PackedScene" uid="uid://bwvj64yuvufxg" path="res://assets/3d/player/billy.glb" id="2_i76vg"]
+[ext_resource type="Script" uid="uid://b2522iqqa15sf" path="res://scripts/spell_projectile.gd" id="2_x5d1x"]
+[ext_resource type="Script" uid="uid://dnegqrfgavbam" path="res://scripts/actor_animator.gd" id="4_i76vg"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dkxay"]
+size = Vector3(0.9951172, 1.0102539, 1.2320557)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dkxay"]
+height = 1.6
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_dkxay"]
+radius = 0.3
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_tcde0"]
+radius = 0.125
+
+[sub_resource type="SphereMesh" id="SphereMesh_dkxay"]
+radius = 0.125
+height = 0.25
+radial_segments = 8
+rings = 4
+
+[node name="Player" type="CharacterBody3D" unique_id=993638377 node_paths=PackedStringArray("melee_hitbox")]
+script = ExtResource("1_onrkg")
+anim_push = "billy_Pushing"
+anim_wall = "billy_Pushing-Idle"
+melee_hitbox = NodePath("Visual/MeleeHitbox")
+anim_crouch = "billy_Crouch"
+anim_crouch_walk = "billy_Crouched-Walk"
+camera_height = 1.0
+anim_idle = "billy_Idle"
+anim_walk = "billy_Walk"
+anim_jump = "billy_Jump"
+anim_fall = "billy_Fall"
+anim_run = "billy_Walk"
+anim_carry = "billy_Holding"
+anim_carry_walk = "billy_Holding-Walk"
+anim_dodge = ""
+
+[node name="Visual" parent="." unique_id=1984887404 instance=ExtResource("2_i76vg")]
+
+[node name="Skeleton3D" parent="Visual/Armature" parent_id_path=PackedInt32Array(1984887404, 1648842001) index="0" unique_id=1657685524]
+bones/0/position = Vector3(0, 0.105709024, 0)
+bones/0/rotation = Quaternion(-0.13498798, 0, -2.9973353e-17, 0.99084723)
+bones/1/rotation = Quaternion(0.23585048, 0, 5.236932e-17, 0.97178936)
+bones/2/rotation = Quaternion(0.3509567, 3.533481e-24, 7.792803e-17, 0.9363917)
+bones/3/rotation = Quaternion(-0.25022128, -3.4174354e-24, -5.5560266e-17, 0.9681887)
+bones/4/rotation = Quaternion(4.7828486e-08, 6.804554e-08, -0.793717, 0.6082872)
+bones/5/rotation = Quaternion(0.16139573, -0.28948733, -0.28034994, 0.90086204)
+bones/6/rotation = Quaternion(0.5263268, 0.023075374, -0.123185754, 0.8409952)
+bones/7/rotation = Quaternion(-0.040755883, 9.191061e-05, 0.0022513124, 0.9991666)
+bones/8/rotation = Quaternion(4.7828486e-08, -6.804554e-08, 0.793717, 0.6082872)
+bones/9/rotation = Quaternion(0.20484404, 0.38951895, 0.23869246, 0.8656441)
+bones/10/rotation = Quaternion(0.4270352, 0.02694342, 0.16708517, 0.88825536)
+bones/11/rotation = Quaternion(-0.040755875, -9.190549e-05, -0.0022513238, 0.9991666)
+bones/12/rotation = Quaternion(0.04020727, -0.3419463, 0.9193146, -0.19057)
+bones/13/rotation = Quaternion(-0.6533777, -2.1605869e-05, 0.023875438, 0.7566555)
+bones/14/rotation = Quaternion(0.9535819, 0.04723589, -0.18570906, 0.23229814)
+bones/15/rotation = Quaternion(0.05107947, 0.48366636, 0.87111694, 0.06791937)
+bones/16/rotation = Quaternion(-0.6992622, 2.0400272e-05, -0.025552131, 0.7144085)
+bones/17/rotation = Quaternion(0.67477703, 0.08088959, 0.075647414, 0.72966456)
+bones/19/position = Vector3(0.1212932, 0.08012698, -0.09868033)
+bones/19/rotation = Quaternion(-0.0026870596, -0.82692474, 0.56229246, 0.003951686)
+bones/21/position = Vector3(-0.12129321, 0.047657866, 0.051017366)
+bones/21/rotation = Quaternion(0.01593707, -0.6883388, 0.72505647, -0.015129976)
+
+[node name="HoldMarker" type="Marker3D" parent="Visual" unique_id=756538634]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.64971304, 0.73387396)
+
+[node name="RayCast3D" type="RayCast3D" parent="Visual" unique_id=1732851914]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43, 0.5)
+target_position = Vector3(0, 0, 1)
+
+[node name="MeleeHitbox" type="Area3D" parent="Visual" unique_id=1796358010]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.707718, 0.66229635)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Visual/MeleeHitbox" unique_id=1718434394]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.20239258, 0.45245355)
+shape = SubResource("BoxShape3D_dkxay")
+debug_color = Color(0.9764706, 0, 0.07058824, 0.41960785)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=219220397]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("CapsuleShape3D_dkxay")
+
+[node name="CameraPivot" type="Node3D" parent="." unique_id=1248482639]
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot" unique_id=560938018]
+shape = SubResource("SphereShape3D_dkxay")
+spring_length = 4.0
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot/SpringArm3D" unique_id=873840415]
+
+[node name="PhoneController" type="Node3D" parent="." unique_id=1168800416]
+
+[node name="Marker3D" type="Marker3D" parent="PhoneController" unique_id=1877360093]
+transform = Transform3D(0.9426415, -0.08357856, -0.3231743, 0, 0.9681475, -0.25037998, 0.33380687, 0.23601855, 0.9126161, 0.06839025, 0.584, 0.934)
+
+[node name="soundfx" type="Node3D" parent="." unique_id=864528877]
+
+[node name="walking" type="AudioStreamPlayer" parent="soundfx" unique_id=554474961]
+volume_db = -22.0
+
+[node name="talking" type="AudioStreamPlayer" parent="soundfx" unique_id=482326588]
+
+[node name="jumping" type="AudioStreamPlayer" parent="soundfx" unique_id=350632454]
+
+[node name="landing" type="AudioStreamPlayer" parent="soundfx" unique_id=886051652]
+
+[node name="fog" type="Node3D" parent="." unique_id=301795488]
+visible = false
+
+[node name="SpellProjectile" type="Area3D" parent="." unique_id=1926480030]
+script = ExtResource("2_x5d1x")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SpellProjectile" unique_id=2145469414]
+shape = SubResource("SphereShape3D_tcde0")
+debug_color = Color(0.55883837, 0.39705127, 1, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SpellProjectile" unique_id=1576545592]
+mesh = SubResource("SphereMesh_dkxay")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="SpellProjectile" unique_id=67681412]
+visible = false
+
+[node name="ActorAnimator" type="Node" parent="." unique_id=1229942799 node_paths=PackedStringArray("animation_player")]
+script = ExtResource("4_i76vg")
+animation_player = NodePath("")
+metadata/_custom_type_script = "uid://dnegqrfgavbam"
+
+[editable path="Visual"]

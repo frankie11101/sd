@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="VoiceBank" format=3 uid="uid://b2pqp3xoapxew"]
+
+[ext_resource type="Script" uid="uid://l6dnj4gwmjbi" path="res://scripts/resources/voice_bank.gd" id="1_5nw4y"]
+[ext_resource type="AudioStream" uid="uid://bnrcs1vnwrwfu" path="res://assets/sound/voice-blep-1.mp3" id="2_x3n3b"]
+[ext_resource type="AudioStream" uid="uid://chebcel6j8nm1" path="res://assets/sound/voice-blep-2.mp3" id="3_wq7iy"]
+[ext_resource type="AudioStream" uid="uid://djkuthhymcqqq" path="res://assets/sound/voice-blep-3.mp3" id="4_l7nmp"]
+[ext_resource type="AudioStream" uid="uid://ckxdhmlxdmjxl" path="res://assets/sound/voice-blep-4.mp3" id="5_mu21v"]
+[ext_resource type="AudioStream" uid="uid://cc2pwixglp1q5" path="res://assets/sound/voice-blep-5.mp3" id="6_gntih"]
+
+[resource]
+script = ExtResource("1_5nw4y")
+sounds = Array[AudioStream]([ExtResource("2_x3n3b"), ExtResource("3_wq7iy"), ExtResource("4_l7nmp"), ExtResource("5_mu21v"), ExtResource("6_gntih")])
+mode = 1
+characters_per_sound = 1
+metadata/_custom_type_script = "uid://l6dnj4gwmjbi"

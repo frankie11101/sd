@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://dbhitupp2e71y"]
+
+[ext_resource type="Script" uid="uid://1ucfmei1cfm6" path="res://scripts/world/spawn_point.gd" id="1_pwt36"]
+[ext_resource type="PackedScene" uid="uid://ccr206fbv3hlr" path="res://assets/3d/fireplace_low-poly.glb" id="2_jx3td"]
+[ext_resource type="Script" uid="uid://dss32kvsbea6u" path="res://scripts/world/floor_transition.gd" id="3_n6llp"]
+[ext_resource type="PackedScene" uid="uid://q2jo1e83uf3c" path="res://tscns/player.tscn" id="4_2b7g4"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_pwt36"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_jx3td"]
+sky_material = SubResource("ProceduralSkyMaterial_pwt36")
+
+[sub_resource type="Environment" id="Environment_n6llp"]
+background_mode = 2
+sky = SubResource("Sky_jx3td")
+glow_enabled = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2b7g4"]
+size = Vector3(0.9661865, 3.1582031, 1.9550781)
+
+[node name="B1" type="Node3D" unique_id=1249261708]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=10733563]
+environment = SubResource("Environment_n6llp")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1243671959]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=141197976]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+use_collision = true
+size = Vector3(37, 1, 29)
+
+[node name="arrivalSpot" type="Marker3D" parent="." unique_id=1046032043]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -12.965, 0, 0)
+script = ExtResource("1_pwt36")
+spawn_id = &"from_1f_trapdoor"
+
+[node name="Sketchfab_Scene" parent="." unique_id=832350039 instance=ExtResource("2_jx3td")]
+transform = Transform3D(-2.1549714e-07, 0, 4.93, 0, 4.93, 0, -4.93, 0, -2.1549714e-07, -13.836569, 1.46693315e-08, -0.004410863)
+
+[node name="Area3D" type="Area3D" parent="." unique_id=813543756]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0, -0.06780338)
+script = ExtResource("3_n6llp")
+target_scene = "uid://13q81yq5nkw8"
+target_spawn_id = &"1f_from_b1"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1951165849]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.824646, 1.0791016, 0)
+shape = SubResource("BoxShape3D_2b7g4")
+
+[node name="Player" parent="." unique_id=993638377 instance=ExtResource("4_2b7g4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.046093, 0.12500024, 5.4095154)
